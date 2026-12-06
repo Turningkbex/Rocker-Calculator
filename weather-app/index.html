@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="A clean, responsive weather dashboard with current conditions and a seven-day forecast.">
+  <title>Atmos — Weather, clearly.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Atmos home"><span class="brand-mark">A</span><span>atmos<span class="brand-dot">.</span></span></a>
+      <form class="search" id="search-form" role="search">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <label class="sr-only" for="city-search">Search city</label>
+        <input id="city-search" type="search" placeholder="Search for a city..." autocomplete="off" required>
+        <button class="search-button" type="submit">Search</button>
+        <div class="suggestions" id="suggestions" role="listbox" aria-label="City suggestions" hidden></div>
+      </form>
+      <div class="top-actions">
+        <button class="icon-button" id="location-button" type="button" aria-label="Use my location" title="Use my location">◎</button>
+        <button class="unit-toggle" id="unit-toggle" type="button" aria-label="Switch temperature unit"><span class="unit-active" id="celsius-label">°C</span><span id="fahrenheit-label">°F</span></button>
+      </div>
+    </header>
+
+    <section class="intro-row">
+      <div><p class="eyebrow">WEATHER OVERVIEW</p><h1>Weather, <span>clearly.</span></h1></div>
+      <p class="updated" id="updated">Getting the latest conditions…</p>
+    </section>
+
+    <div class="status" id="status" role="status" aria-live="polite">Loading weather data…</div>
+
+    <section class="dashboard" id="dashboard" aria-busy="true">
+      <article class="hero-card panel">
+        <div class="hero-top"><div><p class="eyebrow">CURRENT WEATHER</p><h2 id="location-name">—</h2><p class="muted" id="location-region">—</p></div><div class="date-chip" id="today-date">—</div></div>
+        <div class="hero-weather">
+          <div class="weather-symbol" id="current-icon" aria-hidden="true">☀</div>
+          <div><div class="temperature" id="current-temp">--<span>°</span></div><p class="condition" id="current-description">Loading…</p><p class="feels-like" id="feels-like">Feels like —</p></div>
+        </div>
+        <div class="hero-bottom"><span id="high-low">H: — &nbsp; L: —</span><span id="daylight">Daylight —</span></div>
+      </article>
+
+      <article class="stats-grid" aria-label="Current weather details">
+        <div class="stat-card panel"><span class="stat-icon">◉</span><p>Feels like</p><strong id="stat-feels">—</strong><small id="feels-note">Temperature perception</small></div>
+        <div class="stat-card panel"><span class="stat-icon">♧</span><p>Humidity</p><strong id="stat-humidity">—</strong><small>Relative humidity</small></div>
+        <div class="stat-card panel"><span class="stat-icon">↗</span><p>Wind</p><strong id="stat-wind">—</strong><small id="wind-direction">—</small></div>
+        <div class="stat-card panel"><span class="stat-icon">⌁</span><p>UV index</p><strong id="stat-uv">—</strong><small id="uv-note">—</small></div>
+      </article>
+    </section>
+
+    <section class="panel forecast-panel">
+      <div class="section-heading"><div><p class="eyebrow">THE NEXT 24 HOURS</p><h2>Hourly forecast</h2></div><span class="section-note">Local time</span></div>
+      <div class="hourly-list" id="hourly-list"><div class="skeleton"></div></div>
+    </section>
+
+    <section class="panel forecast-panel">
+      <div class="section-heading"><div><p class="eyebrow">PLAN AHEAD</p><h2>7-day forecast</h2></div><span class="section-note">Daily outlook</span></div>
+      <div class="daily-list" id="daily-list"><div class="skeleton"></div></div>
+    </section>
+
+    <footer><span class="brand-small">atmos<span class="brand-dot">.</span></span><span>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></span><span>Built for the everyday forecast.</span></footer>
+  </main>
+</body>
+</html>
